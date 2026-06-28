@@ -2,7 +2,17 @@
 
 Self-contained 2-node DGX Spark recipe for serving `DeepSeek-V4-Flash-DSpark` with vLLM TP=2 and DSpark speculative decoding.
 
-This repo vendors the runtime overlay files used for the validated run, so the image can be rebuilt without depending on an uncommitted local patch. It follows the Rafael DSpark vLLM integration and the worker-first launch pattern used by the MiaAI two-Spark runbook.
+This repo vendors the runtime overlay files used for the validated run, so the image can be rebuilt without depending on an uncommitted local patch. It follows Rafael Caricio's DSpark vLLM integration and the worker-first launch pattern published by MiaAI-Lab for two DGX Spark nodes.
+
+## Credits
+
+This recipe stands on prior public work:
+
+- Rafael Caricio's DSpark vLLM integration: [rafaelcaricio/vllm#1](https://github.com/rafaelcaricio/vllm/pull/1)
+- Rafael Caricio's DSpark deployment/runbook PR: [rafaelcaricio/spark_vllm_docker#1](https://github.com/rafaelcaricio/spark_vllm_docker/pull/1)
+- MiaAI-Lab's two-node DGX Spark packaging and worker-first launch runbook: [MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark](https://github.com/MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark)
+
+Our contribution here is a self-contained, reproducible 2x DGX Spark recipe with the exact overlay files, sanitized launch config, and benchmark artifacts from our validated run.
 
 ## Result
 
