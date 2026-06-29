@@ -66,6 +66,9 @@ Build:
 ./build-dspark-vllm-runtime.sh
 ```
 
+The build script first verifies that every `COPY` source referenced by
+`recipe/Dockerfile.dspark-runtime-overlay` exists in `recipe/overlay/`.
+
 Prepare model cache:
 
 ```bash
@@ -83,6 +86,9 @@ The API serves at:
 ```text
 http://127.0.0.1:8888/v1
 ```
+
+By default the service binds to `127.0.0.1`. Set `VLLM_HOST=0.0.0.0` only
+when you intentionally want to expose the API beyond the head node.
 
 ## Runtime Profile
 

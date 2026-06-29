@@ -84,7 +84,7 @@ services:
         export LD_LIBRARY_PATH="/opt/env/lib:/opt/env/targets/sbsa-linux/lib:$${LD_LIBRARY_PATH:-}";
         exec /opt/env/bin/vllm serve ${DSPARK_MODEL:-deepseek-ai/DeepSeek-V4-Flash-DSpark}
         --served-model-name ${SERVED_MODEL_NAME:-deepseek-v4-flash-dspark}
-        --host 0.0.0.0
+        --host ${VLLM_HOST:-127.0.0.1}
         --port 8888
         --trust-remote-code
         --tensor-parallel-size 2

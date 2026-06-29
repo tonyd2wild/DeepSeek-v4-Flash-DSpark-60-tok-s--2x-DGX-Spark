@@ -8,4 +8,4 @@ __pycache__/
 .DS_Store
 *.log
 vllm-cache/
-models/
+/models/

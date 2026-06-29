@@ -14,6 +14,8 @@ fi
 DSPARK_VLLM_IMAGE="${DSPARK_VLLM_IMAGE:-vllm-dspark-runtime:clean}"
 WORKER_BUILD="${WORKER_BUILD:-1}"
 
+"$SCRIPT_DIR/scripts/verify-overlay-sources.sh"
+
 build_one() {
   local host="$1"
   local checkout="$2"
