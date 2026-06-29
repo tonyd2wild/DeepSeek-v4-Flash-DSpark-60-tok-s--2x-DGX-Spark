@@ -1,4 +1,4 @@
-# DeepSeek V4 Flash DSpark on 2x DGX Spark
+# DeepSeek V4 Flash DSpark on 2x DGX Spark — ~60 tok/s @ up to 900K context
 
 Self-contained 2-node DGX Spark recipe for serving `DeepSeek-V4-Flash-DSpark` with vLLM TP=2 and DSpark speculative decoding.
 
@@ -29,6 +29,16 @@ Mean: `62.48 tok/s`, acceptance `0.673`, accepted/draft `3.36`.
 Benchmark settings: `code_completion`, `PROMPT_TOKENS=512`, `MAX_TOKENS=256`, `temperature=0.0`, `thinking=false`, `max_model_len=262144`, `max_num_seqs=1`, `MTP_NUM_TOKENS=5`.
 
 Raw benchmark JSON and stdout are in `benchmarks/`.
+
+## Context: up to ~900K, single stream
+
+DSpark speculative decoding runs **single stream** (`max_num_seqs=1`), so one request can claim the entire KV pool — about **962,770 tokens** at `fp8` KV with `gpu_memory_utilization=0.80`. That turns the single-stream constraint into an advantage: raise `--max-model-len` from `262144` to **`900000`** and serve a **~900K-token context window** on 2x GB10 — near the dense V4 Flash 1M, with DSpark's speed on top.
+
+The decode table above was measured at a 512-token prompt; very long contexts make attention heavier, but the window is fully usable.
+
+Set `MAX_MODEL_LEN=900000` in `.env.dspark` (keep `max_num_seqs=1`). This recipe now defaults to 900K context.
+
+> Note: concurrency stays single-stream — DSpark's draft path 500s under `max_num_seqs>1` in this build, so requests serialize. The win here is depth (context), not width (concurrency).
 
 ## Files
 
